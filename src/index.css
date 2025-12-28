@@ -1,0 +1,488 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* RTX Premium Design System - Cinematic Ray-Traced Gaming Aesthetic
+All colors MUST be HSL. NVIDIA RTX meets premium SaaS dashboard design.
+*/
+
+@layer base {
+  :root {
+    /* Core Background System - Deep Cinematic Blacks */
+    --background: 240 15% 3%;
+    --background-elevated: 240 12% 6%;
+    --background-surface: 240 10% 9%;
+    --foreground: 220 20% 96%;
+
+    /* Card & Surface System - Volumetric Depth */
+    --card: 240 12% 7%;
+    --card-foreground: 220 20% 96%;
+    --card-glass: 240 15% 10%;
+    --card-reflective: 240 10% 12%;
+    
+    /* Popover System */
+    --popover: 240 15% 5%;
+    --popover-foreground: 220 20% 96%;
+
+    /* Primary Brand System - RTX Green/Cyan */
+    --primary: 160 100% 50%;
+    --primary-foreground: 240 15% 3%;
+    --primary-glow: 160 100% 60%;
+    --primary-dim: 160 80% 35%;
+
+    /* Secondary Brand System - Electric Violet */
+    --secondary: 280 90% 65%;
+    --secondary-foreground: 240 15% 3%;
+    --secondary-glow: 280 100% 75%;
+
+    /* Muted System - Soft Ambient */
+    --muted: 240 10% 14%;
+    --muted-foreground: 220 10% 55%;
+
+    /* Accent System - Hot Magenta/Pink */
+    --accent: 320 100% 60%;
+    --accent-foreground: 240 15% 3%;
+    --accent-glow: 320 100% 70%;
+
+    /* Destructive System */
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 220 20% 96%;
+
+    /* Border & Input System - Luminous Edges */
+    --border: 240 15% 18%;
+    --border-glow: 160 100% 50%;
+    --input: 240 12% 12%;
+    --ring: 160 100% 50%;
+
+    /* RTX Neon Colors - Cinematic Lighting */
+    --neon-cyan: 175 100% 50%;
+    --neon-cyan-glow: 175 100% 65%;
+    --neon-cyan-dim: 175 70% 35%;
+
+    --neon-magenta: 320 100% 60%;
+    --neon-magenta-glow: 320 100% 75%;
+    --neon-magenta-dim: 320 70% 40%;
+
+    --neon-green: 160 100% 50%;
+    --neon-green-glow: 160 100% 65%;
+
+    /* Gold/Premium Accent - Warm Emissive */
+    --gold: 45 100% 55%;
+    --gold-glow: 45 100% 70%;
+    --gold-dim: 45 80% 40%;
+
+    /* RTX Purple - Volumetric */
+    --rtx-purple: 270 100% 65%;
+    --rtx-purple-glow: 270 100% 80%;
+
+    --radius: 0.875rem;
+
+    /* RTX Gradients - Ray-Traced Depth */
+    --gradient-rtx: linear-gradient(135deg, hsl(var(--neon-green)) 0%, hsl(var(--neon-cyan)) 50%, hsl(var(--rtx-purple)) 100%);
+    --gradient-cinematic: linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--background-elevated)) 50%, hsl(240 15% 8%) 100%);
+    --gradient-glass: linear-gradient(135deg, hsl(var(--card-glass) / 0.6) 0%, hsl(var(--card-glass) / 0.2) 100%);
+    --gradient-holographic: linear-gradient(135deg, 
+      hsl(var(--neon-cyan) / 0.15) 0%, 
+      hsl(var(--neon-magenta) / 0.15) 25%, 
+      hsl(var(--rtx-purple) / 0.15) 50%, 
+      hsl(var(--neon-green) / 0.15) 75%, 
+      hsl(var(--neon-cyan) / 0.15) 100%
+    );
+    --gradient-emissive: radial-gradient(ellipse at center, hsl(var(--neon-green) / 0.2) 0%, transparent 70%);
+    --gradient-surface: linear-gradient(145deg, hsl(var(--card-reflective)) 0%, hsl(var(--card)) 100%);
+
+    /* RTX Shadows - Cinematic Ray-Traced */
+    --shadow-ambient: 0 4px 30px hsl(240 50% 0% / 0.8);
+    --shadow-rtx: 0 0 40px hsl(var(--neon-green) / 0.4), 0 0 80px hsl(var(--neon-cyan) / 0.2);
+    --shadow-glow-soft: 0 0 20px hsl(var(--neon-green) / 0.3);
+    --shadow-glow-intense: 0 0 30px hsl(var(--neon-green) / 0.5), 0 0 60px hsl(var(--neon-cyan) / 0.3), 0 0 100px hsl(var(--rtx-purple) / 0.2);
+    --shadow-volumetric: 0 20px 60px hsl(240 50% 0% / 0.6), 0 0 40px hsl(var(--neon-green) / 0.1);
+    --shadow-inner-glow: inset 0 1px 0 hsl(var(--foreground) / 0.1), inset 0 0 20px hsl(var(--neon-green) / 0.05);
+    --shadow-depth: 0 10px 40px hsl(240 50% 0% / 0.5), 0 0 0 1px hsl(var(--border) / 0.5);
+    --shadow-card: 0 8px 32px hsl(240 50% 0% / 0.4), 0 0 60px hsl(var(--neon-green) / 0.08);
+    --shadow-button: 0 4px 20px hsl(var(--neon-green) / 0.3), 0 0 40px hsl(var(--neon-green) / 0.15);
+
+    /* Blur Effects */
+    --blur-glass: 20px;
+    --blur-heavy: 40px;
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    --transition-glow: all 0.4s ease-out;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-image: 
+      radial-gradient(ellipse 80% 50% at 50% -20%, hsl(var(--neon-green) / 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse 60% 40% at 100% 50%, hsl(var(--rtx-purple) / 0.05) 0%, transparent 50%),
+      radial-gradient(ellipse 60% 40% at 0% 80%, hsl(var(--neon-cyan) / 0.05) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  /* Scrollbar RTX Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background-elevated));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, hsl(var(--neon-green) / 0.5), hsl(var(--neon-cyan) / 0.3));
+    border-radius: 4px;
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, hsl(var(--neon-green) / 0.7), hsl(var(--neon-cyan) / 0.5));
+  }
+
+  /* Selection RTX Style */
+  ::selection {
+    background: hsl(var(--neon-green) / 0.3);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer utilities {
+  /* RTX Glass Morphism - Volumetric Panels */
+  .glass {
+    background: linear-gradient(135deg, hsl(var(--card-glass) / 0.5) 0%, hsl(var(--card-glass) / 0.2) 100%);
+    backdrop-filter: blur(var(--blur-glass)) saturate(180%);
+    border: 1px solid hsl(var(--border) / 0.3);
+    box-shadow: var(--shadow-ambient), var(--shadow-inner-glow);
+  }
+
+  .glass-strong {
+    background: linear-gradient(145deg, hsl(var(--card-reflective) / 0.7) 0%, hsl(var(--card-glass) / 0.4) 100%);
+    backdrop-filter: blur(var(--blur-heavy)) saturate(200%);
+    border: 1px solid hsl(var(--border) / 0.4);
+    box-shadow: var(--shadow-card), var(--shadow-inner-glow);
+  }
+
+  .glass-rtx {
+    background: linear-gradient(145deg, hsl(var(--card-reflective) / 0.8) 0%, hsl(var(--card-glass) / 0.5) 100%);
+    backdrop-filter: blur(var(--blur-heavy)) saturate(220%);
+    border: 1px solid hsl(var(--neon-green) / 0.15);
+    box-shadow: 
+      var(--shadow-volumetric),
+      var(--shadow-inner-glow),
+      0 0 60px hsl(var(--neon-green) / 0.05);
+  }
+
+  .glass-reflective {
+    background: var(--gradient-surface);
+    backdrop-filter: blur(var(--blur-glass));
+    border: 1px solid hsl(var(--foreground) / 0.08);
+    box-shadow: 
+      var(--shadow-depth),
+      inset 0 1px 0 hsl(var(--foreground) / 0.15),
+      inset 0 -1px 0 hsl(var(--background) / 0.5);
+  }
+
+  /* RTX Neon Glow Effects */
+  .glow-rtx {
+    box-shadow: var(--shadow-rtx);
+  }
+
+  .glow-green {
+    box-shadow: 0 0 25px hsl(var(--neon-green) / 0.5), 0 0 50px hsl(var(--neon-green) / 0.25);
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 25px hsl(var(--neon-cyan) / 0.5), 0 0 50px hsl(var(--neon-cyan) / 0.25);
+  }
+
+  .glow-magenta {
+    box-shadow: 0 0 25px hsl(var(--neon-magenta) / 0.5), 0 0 50px hsl(var(--neon-magenta) / 0.25);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 25px hsl(var(--rtx-purple) / 0.5), 0 0 50px hsl(var(--rtx-purple) / 0.25);
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 25px hsl(var(--gold) / 0.5), 0 0 50px hsl(var(--gold) / 0.25);
+  }
+
+  .glow-intense {
+    box-shadow: var(--shadow-glow-intense);
+  }
+
+  /* RTX Text Gradients */
+  .text-gradient-rtx {
+    background: var(--gradient-rtx);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-neon {
+    background: linear-gradient(90deg, hsl(var(--neon-green)), hsl(var(--neon-cyan)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-holographic {
+    background: linear-gradient(90deg, 
+      hsl(var(--neon-cyan)) 0%, 
+      hsl(var(--neon-magenta)) 33%, 
+      hsl(var(--rtx-purple)) 66%, 
+      hsl(var(--neon-green)) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 300% 100%;
+    animation: holographic-shift 4s ease-in-out infinite;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px hsl(var(--neon-green) / 0.5), 0 0 40px hsl(var(--neon-green) / 0.3);
+  }
+
+  /* RTX Animated Borders */
+  .border-rtx {
+    position: relative;
+    border: 1px solid transparent;
+    background: linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+                var(--gradient-rtx) border-box;
+  }
+
+  .border-glow {
+    position: relative;
+    border: 1px solid hsl(var(--neon-green) / 0.3);
+    box-shadow: 0 0 15px hsl(var(--neon-green) / 0.2), inset 0 0 15px hsl(var(--neon-green) / 0.05);
+  }
+
+  .border-holographic {
+    position: relative;
+    border: 1px solid transparent;
+    background: linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+                linear-gradient(90deg, hsl(var(--neon-green)), hsl(var(--neon-cyan)), hsl(var(--rtx-purple)), hsl(var(--neon-magenta))) border-box;
+    background-size: 100% 100%, 400% 100%;
+    animation: border-flow 4s linear infinite;
+  }
+
+  /* RTX Volumetric Effects */
+  .volumetric {
+    position: relative;
+  }
+
+  .volumetric::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: var(--gradient-rtx);
+    border-radius: inherit;
+    opacity: 0;
+    z-index: -1;
+    filter: blur(20px);
+    transition: opacity 0.4s ease;
+  }
+
+  .volumetric:hover::before {
+    opacity: 0.4;
+  }
+
+  /* RTX Reflective Surface */
+  .reflective-surface {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .reflective-surface::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsl(var(--foreground) / 0.1), transparent);
+    transform: skewX(-25deg);
+    transition: left 0.6s ease;
+  }
+
+  .reflective-surface:hover::after {
+    left: 150%;
+  }
+
+  /* Particle Field Effect */
+  .particle-field {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .particle-field::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      radial-gradient(circle at 20% 30%, hsl(var(--neon-green) / 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, hsl(var(--neon-cyan) / 0.06) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, hsl(var(--rtx-purple) / 0.04) 0%, transparent 60%);
+    animation: particle-drift 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* RTX Depth Shadows */
+  .depth-sm {
+    box-shadow: 0 4px 16px hsl(240 50% 0% / 0.3), 0 0 20px hsl(var(--neon-green) / 0.08);
+  }
+
+  .depth-md {
+    box-shadow: 0 8px 32px hsl(240 50% 0% / 0.4), 0 0 40px hsl(var(--neon-green) / 0.1);
+  }
+
+  .depth-lg {
+    box-shadow: var(--shadow-volumetric);
+  }
+
+  /* RTX Button Illumination */
+  .btn-illuminated {
+    position: relative;
+    background: var(--gradient-surface);
+    border: 1px solid hsl(var(--neon-green) / 0.3);
+    box-shadow: var(--shadow-button), var(--shadow-inner-glow);
+    transition: var(--transition-glow);
+  }
+
+  .btn-illuminated:hover {
+    border-color: hsl(var(--neon-green) / 0.6);
+    box-shadow: 
+      0 4px 30px hsl(var(--neon-green) / 0.5),
+      0 0 60px hsl(var(--neon-green) / 0.3),
+      var(--shadow-inner-glow);
+  }
+
+  /* LED Panel Effect */
+  .led-panel {
+    background: 
+      linear-gradient(180deg, hsl(var(--card-reflective) / 0.9) 0%, hsl(var(--card) / 0.95) 100%);
+    border: 1px solid hsl(var(--border) / 0.5);
+    box-shadow: 
+      var(--shadow-card),
+      inset 0 1px 0 hsl(var(--foreground) / 0.1),
+      0 0 80px hsl(var(--neon-green) / 0.08);
+  }
+
+  /* Emissive Edge */
+  .emissive-edge {
+    position: relative;
+  }
+
+  .emissive-edge::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--gradient-rtx);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+  }
+
+  .emissive-edge:hover::before {
+    opacity: 1;
+  }
+
+  /* Animations */
+  @keyframes holographic-shift {
+    0%, 100% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+  }
+
+  @keyframes border-flow {
+    0% { background-position: 0% center, 0% center; }
+    100% { background-position: 0% center, 400% center; }
+  }
+
+  @keyframes particle-drift {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    25% { transform: translateY(-10px) translateX(5px); }
+    50% { transform: translateY(-5px) translateX(-5px); }
+    75% { transform: translateY(-15px) translateX(3px); }
+  }
+
+  @keyframes glow-pulse-rtx {
+    0%, 100% { 
+      box-shadow: 0 0 20px hsl(var(--neon-green) / 0.3), 0 0 40px hsl(var(--neon-green) / 0.15);
+    }
+    50% { 
+      box-shadow: 0 0 40px hsl(var(--neon-green) / 0.5), 0 0 80px hsl(var(--neon-cyan) / 0.3), 0 0 120px hsl(var(--rtx-purple) / 0.2);
+    }
+  }
+
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+
+  @keyframes shimmer-rtx {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  /* Hover Physics */
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-volumetric);
+  }
+
+  .hover-glow {
+    transition: var(--transition-glow);
+  }
+
+  .hover-glow:hover {
+    box-shadow: var(--shadow-glow-intense);
+  }
+
+  /* Ambient Light Overlay */
+  .ambient-light {
+    position: relative;
+  }
+
+  .ambient-light::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, hsl(var(--neon-green) / 0.03) 0%, transparent 60%);
+    pointer-events: none;
+    animation: ambient-pulse 6s ease-in-out infinite;
+  }
+
+  @keyframes ambient-pulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+}
